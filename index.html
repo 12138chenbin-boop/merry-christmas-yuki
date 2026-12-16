@@ -991,17 +991,19 @@
         ctx.drawImage(GLOW, f.x-r, f.y-r, r*2, r*2);
         continue;
       }
+      var tail = 0.075 + 0.03*Math.sin(f.age*9);
+      var tx = f.x - f.vx*tail, ty = f.y - f.vy*tail;
       ctx.globalAlpha = Math.max(0, k);
-      ctx.strokeStyle = 'rgba('+f.r+','+f.g+','+f.b+','+(0.85*k)+')';
-      ctx.lineWidth = f.size*k + 0.4;
+      ctx.strokeStyle = 'rgba('+f.r+','+f.g+','+f.b+','+(0.80*k)+')';
+      ctx.lineWidth = Math.max(0.5, f.size*k*1.1);
       ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(f.px, f.py);
+      ctx.moveTo(tx, ty);
       ctx.lineTo(f.x, f.y);
       ctx.stroke();
 
-      var gs = 7*k;
-      ctx.globalAlpha = 0.35*k;
+      var gs = 9*k;
+      ctx.globalAlpha = 0.55*k;
       ctx.drawImage(f.spr, f.x-gs, f.y-gs, gs*2, gs*2);
     }
     ctx.globalAlpha = 1;
